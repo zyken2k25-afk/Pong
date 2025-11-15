@@ -1,0 +1,165 @@
+/* ------------------ RESET ------------------ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+
+/* ------------------ BODY ------------------ */
+body {
+    background: #070707;
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ------------------ BACKGROUND RAYS ------------------ */
+.background-rays {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,170,255,0.10), transparent 25%),
+        radial-gradient(circle at 85% 70%, rgba(0,140,255,0.09), transparent 22%),
+        linear-gradient(120deg, rgba(0,170,255,0.06) 0%, transparent 40%),
+        linear-gradient(120deg, rgba(0,100,255,0.04) 0%, transparent 40%);
+    background-size: cover, cover, 180% 180%, 260% 260%;
+    filter: blur(6px);
+    animation: raysMoveA 9s linear infinite, raysMoveB 14s linear infinite;
+    mix-blend-mode: screen;
+}
+
+@keyframes raysMoveA {
+    0% { background-position: center, center, -40% -20%, 0% 0%; }
+    50% { background-position: center, center, 30% 20%, 30% 10%; }
+    100% { background-position: center, center, -40% -20%, 0% 0%; }
+}
+
+@keyframes raysMoveB {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(8deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* ------------------ SITE WRAP ------------------ */
+.site-wrap { position: relative; z-index: 1; }
+
+/* ------------------ HEADER ------------------ */
+header { text-align: center; padding: 28px 12px 6px; }
+
+/* ------------------ BUTTONS ------------------ */
+.button-box {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.top-button {
+    display: inline-block;
+    padding: 9px 20px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #008cf0, #005bb5);
+    border: 1px solid rgba(255,255,255,0.03);
+    text-decoration: none;
+    transition: 300ms;
+}
+
+.neon-btn {
+    box-shadow: 0 0 10px rgba(0,150,255,0.25), inset 0 0 8px rgba(0,120,220,0.08);
+}
+
+.tilt:hover {
+    transform: perspective(300px) translateZ(26px) scale(1.08) rotateX(6deg);
+    box-shadow: 0 12px 32px rgba(0,160,255,0.22), inset 0 0 16px rgba(0,130,220,0.10);
+}
+
+/* ------------------ FLOAT ANIMATIONS ------------------ */
+.float {
+    animation: floatMove 3.2s ease-in-out infinite;
+}
+
+.float-btn {
+    animation: floatBtn 3s ease-in-out infinite;
+}
+
+@keyframes floatMove {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes floatBtn {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ------------------ TITLE ------------------ */
+.title {
+    margin: 0 auto 6px;
+    font-size: clamp(28px, 4.2vw, 48px);
+    font-weight: 800;
+    color: #dff6ff;
+}
+
+.glow {
+    animation: glowPulse 3s ease-in-out infinite;
+    text-shadow: 0 0 6px rgba(0,140,255,0.45),
+                 0 0 18px rgba(0,190,255,0.7);
+}
+
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 8px rgba(0,150,255,0.5); }
+    50% { text-shadow: 0 0 25px rgba(0,200,255,0.95); }
+    100% { text-shadow: 0 0 8px rgba(0,150,255,0.5); }
+}
+
+/* ------------------ BOXES ------------------ */
+.content-box,
+.rule-box {
+    width: min(92%, 860px);
+    margin: 30px auto;
+    padding: 26px;
+    background: rgba(18,18,20,0.62);
+    border: 2px solid rgba(0,140,255,0.40);
+    border-radius: 14px;
+    box-shadow: 0 0 12px rgba(0,150,255,0.22), inset 0 0 10px rgba(0,150,255,0.12);
+    backdrop-filter: blur(5px);
+}
+
+.section-title,
+.rule-title { color: #79c9ff; font-size: 1.4rem; margin-bottom: 10px; }
+p, .rule-text { color: rgba(220,235,255,0.95); line-height: 1.6; margin-bottom: 10px; }
+
+/* ------------------ DIV CONTAINERS ------------------ */
+.rules-container { display: flex; flex-direction: column; gap: 18px; }
+.section-wrap { border-radius: 12px; }
+
+/* ------------------ BOTÃO DE SOM ------------------ */
+.bg-button {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    z-index: 10;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #008cf0, #005bb5);
+    border: 1px solid rgba(255,255,255,0.03);
+    cursor: pointer;
+    transition: 300ms;
+}
+
+.bg-button:hover {
+    transform: perspective(300px) translateZ(8px) scale(1.05) rotateX(3deg);
+    box-shadow: 0 8px 24px rgba(0,160,255,0.22), inset 0 0 12px rgba(0,130,220,0.10);
+}
+
+.float-btn.bg-button {
+    animation: floatBtn 3s ease-in-out infinite;
+}

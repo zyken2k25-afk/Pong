@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Regras de Jogo</title>
+    <link rel="stylesheet" href="regras.css">
+
+    <!-- Sons -->
+    <audio id="hoverSound" src="som.wav" preload="auto"></audio>
+    <audio id="clickSound" src="som.wav" preload="auto"></audio>
+    <audio id="bgSound" src="som_bc.mp3" preload="auto" loop></audio>
+
+    <script>
+        function playHoverSound() {
+            let sound = document.getElementById("hoverSound");
+            if (!sound) return;
+            sound.currentTime = 0;
+            sound.play().catch(()=>{});
+        }
+
+        function playClickSound() {
+            let sound = document.getElementById("clickSound");
+            if (!sound) return;
+            sound.currentTime = 0;
+            sound.play().catch(()=>{});
+        }
+
+        function toggleBgSound(button) {
+            let bg = document.getElementById("bgSound");
+            if (bg.paused) {
+                bg.play().catch(()=>{});
+                button.textContent = "🔊 Som Ligado";
+            } else {
+                bg.pause();
+                button.textContent = "🔇 Som Desligado";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="background-rays"></div>
+
+    <div class="site-wrap">
+
+        <!-- Botão de som de fundo -->
+        <button class="bg-button neon-btn tilt float-btn" onclick="toggleBgSound(this)">🔇 Som Desligado</button>
+
+        <header>
+
+            <!-- Botão de voltar -->
+            <div class="button-box">
+                <a href="index.html" class="top-button neon-btn tilt float-btn" 
+                   onmouseover="playHoverSound()" onclick="playClickSound()">← Voltar</a>
+            </div>
+
+            <!-- Título -->
+            <h1 class="title glow float">Regras de Jogo</h1>
+        </header>
+
+        <main>
+
+            <!-- Container Geral -->
+            <div class="rules-container">
+
+                <!-- Seção: Regras Oficiais -->
+                <div class="section-wrap float">
+                    <section class="content-box">
+                        <h2 class="section-title">Regras Oficiais do Tênis de Mesa</h2>
+                        <div class="text-wrap">
+                            <p>O tênis de mesa é um esporte rápido e estratégico. Para jogar corretamente, é essencial conhecer as regras oficiais estabelecidas pela ITTF (Federação Internacional de Tênis de Mesa).</p>
+                            <p>O objetivo do jogo é marcar pontos, devolvendo a bola para o lado adversário sem que o oponente consiga rebater. Cada partida é dividida em sets, normalmente de 11 pontos, sendo necessário vencer por diferença mínima de 2 pontos.</p>
+                            <p>O saque deve ser alternado a cada 2 pontos, garantindo justiça entre os jogadores. A bola deve tocar primeiro na mesa de quem saca e depois na mesa do adversário, sem tocar a rede.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Seção: Infrações e Fair Play -->
+                <div class="section-wrap float">
+                    <section class="rule-box">
+                        <h3 class="rule-title">Infrações e Fair Play</h3>
+                        <div class="text-wrap">
+                            <p class="rule-text">É proibido tocar na rede durante o jogo, segurar ou empurrar a bola com a mão. Qualquer infração resulta em ponto para o adversário.</p>
+                            <p class="rule-text">A postura correta, mantendo-se próximo à mesa, é essencial para golpes precisos e reflexos rápidos. Respeitar o adversário garante partidas mais saudáveis e divertidas.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Seção: Jogo de 5 Pontos -->
+                <div class="section-wrap float">
+                    <section class="content-box">
+                        <h3 class="section-title">Jogo de 5 Pontos – Partidas Rápidas</h3>
+                        <div class="text-wrap">
+                            <p>Para partidas rápidas ou treinos, pode-se jogar sets de 5 pontos. As regras permanecem as mesmas, mas a velocidade e atenção se tornam ainda mais importantes.</p>
+                            <p>O saque alterna a cada ponto, e o vencedor deve manter estratégia e foco. Mesmo em jogos curtos, respeitar a ordem de saque e a alternância de lados é fundamental.</p>
+                            <p>Respeito entre jogadores é obrigatório. Evite discussões ou agressividade. O principal objetivo é diversão, treino e desenvolvimento de reflexos e precisão.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Seção: Estratégias Avançadas -->
+                <div class="section-wrap float">
+                    <section class="rule-box">
+                        <h3 class="rule-title">Dicas e Estratégias Avançadas</h3>
+                        <div class="text-wrap">
+                            <p class="rule-text">Controlar a força e direção dos golpes é essencial. Aprender a variar o spin da bola aumenta a dificuldade para o adversário.</p>
+                            <p class="rule-text">Posicionamento corporal e deslocamento rápido permitem cobrir melhor a mesa, evitando erros e aproveitando oportunidades de ataque.</p>
+                            <p class="rule-text">Observar o adversário, identificar padrões de jogada e ajustar a estratégia durante o set são habilidades que fazem a diferença em partidas competitivas.</p>
+                            <p class="rule-text">Prática consistente, disciplina e respeito às regras garantem evolução e maior diversão no jogo.</p>
+                        </div>
+                    </section>
+                </div>
+
+            </div> <!-- /rules-container -->
+
+        </main>
+
+        <footer>
+            <p style="text-align:center; color:#89c9ff; padding:20px 10px 40px;">PingPongSchool © 2025</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

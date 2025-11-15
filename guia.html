@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guia Inicial</title>
+    <link rel="stylesheet" href="guia.css">
+
+    <!-- Sons -->
+    <audio id="hoverSound" src="som.wav" preload="auto"></audio>
+    <audio id="clickSound" src="som.wav" preload="auto"></audio>
+    <audio id="bgSound" src="som_bc.mp3" preload="auto" loop></audio>
+
+    <script>
+        function playHoverSound() {
+            let sound = document.getElementById("hoverSound");
+            if (!sound) return;
+            sound.currentTime = 0;
+            sound.play().catch(()=>{});
+        }
+
+        function playClickSound() {
+            let sound = document.getElementById("clickSound");
+            if (!sound) return;
+            sound.currentTime = 0;
+            sound.play().catch(()=>{});
+        }
+
+        function toggleBgSound(button) {
+            let bg = document.getElementById("bgSound");
+            if (bg.paused) {
+                bg.play().catch(()=>{});
+                button.textContent = "🔊 Som Ligado";
+            } else {
+                bg.pause();
+                button.textContent = "🔇 Som Desligado";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="background-rays"></div>
+
+    <div class="site-wrap">
+
+        <!-- Botão de som de fundo -->
+        <button class="bg-button neon-btn tilt float-btn" onclick="toggleBgSound(this)">🔇 Som Desligado</button>
+
+        <header>
+
+            <!-- Botão de voltar -->
+            <div class="button-box">
+                <a href="index.html" class="top-button neon-btn tilt float-btn" 
+                   onmouseover="playHoverSound()" onclick="playClickSound()">← Voltar</a>
+            </div>
+
+            <!-- Título -->
+            <h1 class="title glow float">Guia Inicial</h1>
+        </header>
+
+        <main>
+
+            <section class="content-box float">
+                <h2 class="section-title">Como começar a jogar tênis de mesa</h2>
+                <p>O tênis de mesa exige reflexos rápidos e coordenação. Comece aprendendo o saque, o golpe básico e a posição correta em frente à mesa.</p>
+                <p>Pratique movimentos de forehand e backhand, mantendo atenção ao ritmo da bola. O treino constante ajuda a melhorar precisão e velocidade.</p>
+                <p>Jogue com amigos para entender estratégias e variar saques, sempre respeitando as regras e mantendo diversão e fair play!</p>
+            </section>
+
+            <section class="rule-box float">
+                <h3 class="rule-title">Dicas Rápidas</h3>
+                <p class="rule-text">
+                    Mantenha os olhos na bola, controle o ritmo e ajuste a força do golpe conforme a distância da mesa.  
+                    Praticar pequenos treinos de reação é essencial.
+                </p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p style="text-align:center; color:#89c9ff; padding:20px 10px 40px;">PingPongSchool © 2025</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
